@@ -22,3 +22,4 @@ def show_board(currentboard):
 currentboard = initialize_board()
 # print(currentboard)
 show_board(currentboard)
+#Testing here to see if day1 branch worked
