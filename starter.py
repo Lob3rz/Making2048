@@ -18,31 +18,51 @@ def show_board(currentboard):
         for column in row: #Iterates through the columns (inner lists)
             print(str(column), end="  ")   #end prevents newline and adds whatever is in quotes
         print() #Added this to print a newline
+    print()
     return
 
-def spawn_tile():
-    position = random.randint(0,15) #Selects a random position on the board
-    print(position)
+def find_empty(current_board): #use divmod(row,4) gives a value (x,y) and can be rows/columns
+
+    position = 0
+    empty_positions = []
+    for row in current_board:
+        for value in row: 
+            if value == 0:
+                empty_positions.append(position)
+            position += 1
+    return empty_positions
+
+def spawn_tile(current_board):
+    empty_positions = find_empty(current_board)
+    if not empty_positions: #if list is empty ie. we are full of numbers
+        return None
+    position = random.choice(empty_positions)
     value = random.choices([2, 4], weights=[0.9, 0.1])[0] #Selects a 2 or 4 with weights. use [0] to make it an int, choices returns a list
-    print(value)#Now a bare intiger
+
     return position,value
 
-def is_zero(current_board): #use divmod(row,4) gives a value (x,y) and can be rows/columns
-    for i in t:
-        return
-    zeros_list = 0
-    return zeros_list
+def update_board(current_board):
+    tile = spawn_tile(current_board)
 
-def replace_tile(position,value,current_board):
-
-    updated_board = []
-    return updated_board
-
-__init__ = main() #Idk what this is for tbh
+    if tile is None:
+        print('you probably lost bro, board might b full')
+        return current_board
     
+    position, value = tile
+    row, column = divmod(position, 4)
+    current_board[row][column] = value
+    return current_board
 
-currentboard = initialize_board()
-# print(currentboard)
-show_board(currentboard)
-#Testing here to see if day1 branch worked
-spawn_tile()
+def main():
+    board = initialize_board()
+    show_board(board)
+    for i in range(16):
+        update_board(board)
+        show_board(board)
+    update_board(board)
+    show_board(board)
+
+
+if __name__ == "__main__":
+    main()
+    
