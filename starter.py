@@ -53,14 +53,72 @@ def update_board(current_board):
     current_board[row][column] = value
     return current_board
 
+def move_up(current_board):
+    new_board = initialize_board() #start with blank slate for updated board
+
+    for column in range(4): # iterate through each column, yes, seems backwards. 
+        destination_row = 0 #Ends up being last row with an empty tile
+        for row in range(4): #iterate through each row now
+            value = current_board[row][column] #take the value, pos 1, then pos 5, then pos 9...
+            if value != 0: #If the value is not zero, then we need to move to the next row. 
+                new_board[destination_row][column] = value #Since it was non-zero, we need to keep it. move it to where it just was!
+                destination_row += 1
+
+    return new_board
+
+def move_down(current_board):
+    new_board = initialize_board() #start with blank slate for updated board
+
+    for column in range(4): # iterate through each column, yes, seems backwards. 
+        destination_row = 3 #Ends up being last row with an empty tile
+        for row in range(3,-1,-1): #iterate through each row now
+            value = current_board[row][column] #take the value, pos 1, then pos 5, then pos 9...
+            if value != 0: #If the value is not zero, then we need to move to the next row. 
+                new_board[destination_row][column] = value #Since it was non-zero, we need to keep it. move it to where it just was!
+                destination_row -= 1
+
+    return new_board
+
+def move_left(current_board):
+
+    new_board = initialize_board() #start with blank slate for updated board
+    for row in range(4): #NOW iterate through each ROW
+        destination_column = 0 #Ends up being last column with an empty tile
+        for column in range(4): #Iterate through the columns
+            value = current_board[row][column] #take the value, pos 1, then pos 2, then pos 3...
+            if value != 0: #If the value is not zero, then we need to move to the next column. 
+                new_board[row][destination_column] = value #Since it was non-zero, we need to keep it. move it to where it just was!
+                destination_column += 1
+    return new_board
+
+def move_right(current_board):
+
+    new_board = initialize_board() #start with blank slate for updated board
+    for row in range(4): #NOW iterate through each ROW
+        destination_column = 3 #Ends up being last column with an empty tile
+        for column in range(3,-1,-1): #Iterate through the columns
+            value = current_board[row][column] #take the value, pos 1, then pos 2, then pos 3...
+            if value != 0: #If the value is not zero, then we need to move to the next column. 
+                new_board[row][destination_column] = value #Since it was non-zero, we need to keep it. move it to where it just was!
+                destination_column -= 1
+    return new_board
+
 def main():
     board = initialize_board()
     show_board(board)
-    for i in range(16):
-        update_board(board)
+    board[0] = [4,0,2,8]
+    for i in range(3):
+        board = update_board(board)
         show_board(board)
-    update_board(board)
-    show_board(board)
+
+        board = move_up(board)
+        show_board(board)
+        board = move_down(board)
+        show_board(board)
+        board = move_left(board)
+        show_board(board)
+        board = move_right(board)
+        show_board(board)
 
 
 if __name__ == "__main__":
